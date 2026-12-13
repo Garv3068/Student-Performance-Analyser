@@ -97,11 +97,7 @@ Student-Performance-Analyser/
 └── README.md
 ```
 -->
-<p align="center">
-  <a href="https://gitdiagram.com/garv3068/student-performance-analyser?utm_source=readme&utm_medium=badge">
-    <img src="https://gitdiagram.com/diagram-badge.svg" alt="Architecture diagram" />
-  </a>
-</p>
+[![Architecture diagram of garv3068/student-performance-analyser](https://gitdiagram.com/garv3068/student-performance-analyser/diagram.png)](https://gitdiagram.com/garv3068/student-performance-analyser?utm_source=readme&utm_medium=picture)
 ---
 
 ## 🗄️ Database
