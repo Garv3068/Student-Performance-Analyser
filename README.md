@@ -76,7 +76,7 @@ JSP views -> Browser
 
 ---
 
-<!--## 📁 Project Structure
+## 📁 Project Structure
 
 ```
 Student-Performance-Analyser/
@@ -96,7 +96,7 @@ Student-Performance-Analyser/
 ├── .classpath, .project         Eclipse project config
 └── README.md
 ```
--->
+
 [![Architecture diagram of garv3068/student-performance-analyser](https://gitdiagram.com/garv3068/student-performance-analyser/diagram.png)](https://gitdiagram.com/garv3068/student-performance-analyser?utm_source=readme&utm_medium=picture)
 ---
 
