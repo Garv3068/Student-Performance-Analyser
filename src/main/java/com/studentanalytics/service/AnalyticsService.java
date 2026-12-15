@@ -11,9 +11,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public class AnalyticsService {
 
+    /** Display order for grades, best first. */
+    private static final String[] GRADE_ORDER = { "O", "A+", "A", "B+", "B", "C", "D", "F" };
 
     public Subject getHighestSubject(Student student) {
         return student.getHighestSubject();
@@ -87,6 +88,27 @@ public class AnalyticsService {
             result.put(acc.name, acc.toStats());
         }
         return result;
+    }
+
+    /**
+     * Number of students per grade, best grade first; grades nobody holds are included with 0.
+     * Grades must already be assigned (GradeCalculator.assignGrades). Students with no
+     * subjects have no result yet and are left out.
+     */
+    public Map<String, Integer> calculateGradeDistribution(Collection<Student> students) {
+        Map<String, Integer> distribution = new LinkedHashMap<>();
+        for (String grade : GRADE_ORDER) {
+            distribution.put(grade, 0);
+        }
+        if (students != null) {
+            for (Student s : students) {
+                if (s.getSubjects().isEmpty() || s.getGrade() == null) {
+                    continue;
+                }
+                distribution.merge(s.getGrade(), 1, Integer::sum);
+            }
+        }
+        return distribution;
     }
 
     public SubjectStats findBestSubject(Collection<Student> students) {
