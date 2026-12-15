@@ -33,10 +33,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1><a href="<%= ctx %>/">Student Performance Analyser</a></h1>
-      <p><%= filterLabel == null ? "Class report and rankings" : ViewUtil.esc(filterLabel) + " &middot; report and rankings" %></p>
-    </div>
+    <a class="brand" href="<%= ctx %>/" aria-label="Student Performance Analyser, home">
+      <img class="brand-logo" src="<%= ctx %>/images/logo-mark.png" alt="" width="48" height="38">
+      <span class="brand-text"><span class="brand-name">Student Performance Analyser</span><small><%= filterLabel == null ? "Class report and rankings" : ViewUtil.esc(filterLabel) + " &middot; report and rankings" %></small></span>
+    </a>
     <%@ include file="nav-teacher.jspf" %>
   </header>
 
