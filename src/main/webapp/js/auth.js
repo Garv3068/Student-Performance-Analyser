@@ -9,6 +9,9 @@
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 
   // ---------- Tabs (the #signin / #signup hash makes each mode linkable) ----------
+  
+  // this is a sample commit done by garv
+  
   function show(mode, moveFocus) {
     ['signin', 'signup'].forEach(function (m) {
       var on = m === mode;
