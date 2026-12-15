@@ -12,6 +12,7 @@ import com.studentanalytics.model.Subject;
 import com.studentanalytics.model.SubjectStats;
 import com.studentanalytics.service.AnalyticsService;
 import com.studentanalytics.service.RankingService;
+import com.studentanalytics.util.DashboardJson;
 import com.studentanalytics.util.GradeCalculator;
 
 import jakarta.servlet.ServletException;
@@ -37,6 +38,8 @@ import java.util.Objects;
  * GET  /students?action=view&id=X   -> one student's details         (student-detail.jsp)
  * GET  /students?action=new         -> add-student form              (student-form.jsp)
  * GET  /students?action=stats       -> subject-wise statistics       (subject-stats.jsp)
+ * GET  /students?action=dashboard   -> interactive analytics charts  (dashboard.jsp)
+ *                                      (also accepts &classId=N|none)
  *
  * POST /students  action=add           -> add a student (with optional subjects)
  * POST /students  action=addSubject    -> add a subject to an existing student
@@ -63,6 +66,7 @@ public class StudentServlet extends HttpServlet {
     private static final String VIEW_DETAIL = "/WEB-INF/views/student-detail.jsp";
     private static final String VIEW_FORM = "/WEB-INF/views/student-form.jsp";
     private static final String VIEW_STATS = "/WEB-INF/views/subject-stats.jsp";
+    private static final String VIEW_DASHBOARD = "/WEB-INF/views/dashboard.jsp";
 
     private static final String FLASH = "flashMessage";
 
@@ -112,6 +116,9 @@ public class StudentServlet extends HttpServlet {
                     break;
                 case "stats":
                     showStats(req, resp);
+                    break;
+                case "dashboard":
+                    showDashboard(req, resp);
                     break;
                 default:
                     resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unknown action: " + action);
@@ -184,6 +191,40 @@ public class StudentServlet extends HttpServlet {
         req.setAttribute("bestSubject", analyticsService.findBestSubject(all));
         req.setAttribute("weakestSubject", analyticsService.findWeakestSubject(all));
         req.getRequestDispatcher(VIEW_STATS).forward(req, resp);
+    }
+
+    /**
+     * Analytics dashboard: performance distribution, subject comparison, grade distribution,
+     * top 5 / bottom 5 and class average. The charts are drawn in the browser from one JSON
+     * document built here. Students with no marks yet are left out of every chart.
+     */
+    private void showDashboard(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        long uid = uid(req);
+        List<SchoolClass> sections = classDao.findAll(uid);
+        List<Student> inView = applyClassFilter(dao.findAll(uid), req.getParameter("classId"), sections, req);
+
+        List<Student> graded = new ArrayList<>();
+        for (Student s : inView) {
+            if (!s.getSubjects().isEmpty()) {
+                graded.add(s);
+            }
+        }
+        gradeCalculator.assignGrades(graded);
+        List<Student> ranked = rankingService.rankStudents(graded);
+
+        req.setAttribute("classes", sections);
+        req.setAttribute("students", ranked);
+        req.setAttribute("ungradedCount", inView.size() - graded.size());
+        req.setAttribute("classAverage", analyticsService.calculateClassAverage(graded));
+        req.setAttribute("passPercentage", analyticsService.calculatePassPercentage(graded));
+        req.setAttribute("dashboardJson", DashboardJson.build(
+                ranked,
+                analyticsService.getSubjectStatsList(graded),
+                analyticsService.calculateGradeDistribution(graded),
+                analyticsService.calculateClassAverage(graded),
+                analyticsService.calculatePassPercentage(graded)));
+        req.getRequestDispatcher(VIEW_DASHBOARD).forward(req, resp);
     }
 
     // ---------- POST ----------
