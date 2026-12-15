@@ -20,10 +20,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <h1><a href="<%= ctx %>/">Student Performance Analyser</a></h1>
-      <p>Student portal &middot; my marks and details</p>
-    </div>
+    <a class="brand" href="<%= ctx %>/" aria-label="Student Performance Analyser, home">
+      <img class="brand-logo" src="<%= ctx %>/images/logo-mark.png" alt="" width="48" height="38">
+      <span class="brand-text"><span class="brand-name">Student Performance Analyser</span><small>Student portal &middot; my marks and details</small></span>
+    </a>
     <nav class="nav" aria-label="Main">
       <a href="<%= ctx %>/portal" aria-current="page">My marks</a>
       <span class="who">Student: <%= ViewUtil.esc((String) session.getAttribute("authUserName")) %></span>
