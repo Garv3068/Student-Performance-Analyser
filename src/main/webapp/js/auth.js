@@ -10,6 +10,7 @@
 
   // ---------- Tabs (the #signin / #signup hash makes each mode linkable) ----------
   
+  // this is sample commit 
   function show(mode, moveFocus) {
     ['signin', 'signup'].forEach(function (m) {
       var on = m === mode;
