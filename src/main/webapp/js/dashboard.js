@@ -104,10 +104,12 @@
     });
     if (state.subject) {
       out.sort(function (a, b) { return (b.value - a.value) || a.name.localeCompare(b.name); });
+      // dense ranking: tied scores share a rank, next distinct score gets the next rank (1,1,1,2,3)
+      var rank = 0, prev = null;
       out.forEach(function (row) {
-        var better = 0;
-        out.forEach(function (o) { if (o.value > row.value + 1e-9) better++; });
-        row.rank = better + 1;   // tied scores share a rank
+        if (prev === null || Math.abs(prev - row.value) > 1e-9) rank++;
+        row.rank = rank;
+        prev = row.value;
       });
     }
     return out;
